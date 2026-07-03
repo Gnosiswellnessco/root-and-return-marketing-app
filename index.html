@@ -15,7 +15,6 @@
 }
 body{font-family:system-ui,-apple-system,sans-serif;background:var(--cream);color:var(--ink);min-height:100vh}
 .layout{display:grid;grid-template-columns:200px 1fr;min-height:100vh}
-@media(max-width:900px){.layout{display:flex;flex-direction:column}.nav{position:relative;height:auto;flex-direction:row;overflow-x:auto;overflow-y:hidden;border-right:none;border-bottom:2px solid var(--border);display:flex;padding:0 8px;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav-sec{display:none}.nb{padding:10px 14px;border-left:3px solid transparent!important;border-bottom:3px solid transparent;white-space:nowrap;flex-shrink:0;width:auto}.nb.on{border-bottom-color:var(--sage)!important;border-left-color:transparent!important;background:var(--sage-light)}.brand{padding:10px 14px;border-bottom:none;border-right:1px solid var(--border);white-space:nowrap;flex-shrink:0}.brand-sub{display:none}}
 .nav{background:var(--white);border-right:1px solid var(--border);position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;z-index:10}
 .brand{padding:20px 18px 16px;border-bottom:1px solid var(--border)}
 .brand-name{font-size:14px;font-weight:500;color:var(--ink);line-height:1.3;font-family:Georgia,serif}
@@ -118,6 +117,7 @@ input[type=text],input[type=date],input[type=time]{width:100%}
 .hidden{display:none!important}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:500px){.two-col{grid-template-columns:1fr}}
+@media(max-width:900px){.layout{display:flex;flex-direction:column}.nav{position:relative;height:auto;flex-direction:row;overflow-x:auto;overflow-y:hidden;border-right:none;border-bottom:2px solid var(--border);display:flex;padding:0 8px;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav-sec{display:none}.nb{padding:10px 14px;border-left:3px solid transparent!important;border-bottom:3px solid transparent;white-space:nowrap;flex-shrink:0;width:auto}.nb.on{border-bottom-color:var(--sage)!important;border-left-color:transparent!important;background:var(--sage-light)}.brand{padding:10px 14px;border-bottom:none;border-right:1px solid var(--border);white-space:nowrap;flex-shrink:0}.brand-sub{display:none}}
 </style>
 </head>
 <body>
@@ -757,7 +757,7 @@ let of=null,og={},ogs={};
 let curEffort='Goldilocks',curTaskMonth='July';
 let customTasks=[],pipeline=[],reminders=[],taskChecks={};
 
-function go(p,btn){document.querySelectorAll('[id^=p-]').forEach(e=>e.classList.add('hidden'));document.getElementById('p-'+p).classList.remove('hidden');document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));btn.classList.add('on');}
+function go(p,btn){document.querySelectorAll('[id^=p-]').forEach(e=>e.classList.add('hidden'));document.getElementById('p-'+p).classList.remove('hidden');document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));btn.classList.add('on');window.scrollTo(0,0);}
 function sv(v,btn){cv=v;cp=PROMPTS[v][0];document.querySelectorAll('#vchips .chip').forEach(c=>c.className='chip');btn.className='chip on';rp();bc();}
 function rp(){document.getElementById('plist').innerHTML=PROMPTS[cv].map(p=>`<button class="pbtn${p===cp?' on':''}" onclick="scp(this,'${p.replace(/'/g,"\\'")}')">${p}</button>`).join('');}
 function scp(btn,p){cp=p;rp();bc();}
